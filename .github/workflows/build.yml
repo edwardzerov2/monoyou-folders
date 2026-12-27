@@ -38,9 +38,9 @@ jobs:
           retention-days: 14
 
   release-v2:
-    name: Publish MonoYou Folders 2.0.0
+    name: Replace MonoYou Folders 2.0.0
     needs: validate
-    if: github.repository == 'edwardzerov2/monoyou-folders' && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release MonoYou Folders v2.0.0'
+    if: github.repository == 'edwardzerov2/monoyou-folders' && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Replace MonoYou Folders v2.0.0 with corrected Helius fallback'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -56,10 +56,17 @@ jobs:
           cd dist
           sha256sum monoyou-folders-*.tar.gz > SHA256SUMS
           test "$(wc -l < SHA256SUMS)" -eq 9
-      - name: Publish release
+      - name: Replace the approved release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Refuse to replace anything other than the exact previously published tag.
+          previous=91441cb4772d9979c0de1a41ea8f20d738d1833c
+          tag_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v2.0.0" --jq '.object.sha')
+          test "$tag_sha" = "$previous"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v2.0.0" | jq -e '.tag_name == "v2.0.0" and (.draft == false) and (.prerelease == false) and (.immutable != true)' >/dev/null
+          # All nine corrected archives have already been built and checksummed.
+          gh release delete v2.0.0 --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
           gh release create v2.0.0 \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \

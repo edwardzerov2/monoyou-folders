@@ -4,7 +4,7 @@ Monochromatic folder icon themes for Helius and Luna. See the [MonoYou website](
 
 ## Requirements
 
-Install [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme). Helius inherits remaining icons from Papirus-Light; Luna inherits them from Papirus-Dark. This applies to builds from the current source; the original 2.0.0 archives use Papirus-Dark in both modes.
+Install [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme). Helius inherits remaining icons from Papirus-Light; Luna inherits them from Papirus-Dark.
 
 ## Installation
 
