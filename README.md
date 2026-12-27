@@ -1,60 +1,52 @@
 # MonoYou Folders
 
-Monochromatic folder icons based on Papirus, part of the [MonoYou ecosystem](https://edwardzerov2.github.io/monoyou-colors/#apps).
-
-**Helius** and **Luna** each contain nine color families: Amber, Amethyst, Cobalt, Copper, Crimson, Lagoon, Pine, Rose and Slate.
-
-The original icon geometry is preserved at every size, including the simplified 16px silhouettes and HiDPI variants. The folder front uses `subtext`, the back and tab use `overlay2`, the paper and highlights use `text`, and the pictogram uses `overlay0`.
+Monochromatic folder icon themes for Helius and Luna. See the [MonoYou website](https://edwardzerov2.github.io/monoyou-colors/) for palettes and the ecosystem.
 
 ## Requirements
 
-Install [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme). Both MonoYou modes inherit remaining icons from Papirus-Dark, as before.
+Install [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme). Both modes inherit remaining icons from Papirus-Dark.
 
 ## Installation
 
+### From release
+
+Download a color pair from the [latest release](https://github.com/edwardzerov2/monoyou-folders/releases/latest). Each archive includes both Helius and Luna.
+
+Extract the two theme directories into your user icon directory:
+
+```bash
+mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/icons"
+tar -xzf monoyou-folders-cobalt.tar.gz -C "${XDG_DATA_HOME:-$HOME/.local/share}/icons"
+```
+
+Select your preferred icon theme in your desktop settings. To verify the archive, download `SHA256SUMS` alongside it and run `sha256sum --ignore-missing -c SHA256SUMS`.
+
+Manual extraction and managed installation are separate. Do not extract over a theme installed by the source installer; remove manually installed directories before switching to managed installation.
+
 ### From source
+
+Requires Git and Python 3.
 
 ```bash
 git clone https://github.com/edwardzerov2/monoyou-folders.git
 cd monoyou-folders
-bash setup.sh
-```
-
-Install both modes of a single family, or just one:
-
-```bash
 bash setup.sh -c cobalt
-bash setup.sh -t luna -c cobalt
 ```
 
-Uninstall a theme managed by the installer:
+Omit the color filter to install all families. Use `-t helius` or `-t luna` to install a single mode.
 
 ```bash
-bash setup.sh uninstall -t luna -c cobalt
+bash setup.sh uninstall -c cobalt
 ```
-
-Themes install under `${XDG_DATA_HOME:-$HOME/.local/share}/icons`. Select your preferred icon theme in your desktop settings. The default installs all 18 themes.
-
-The older Cold, Neutral and Warm themes remain in Git history; existing local installations are not removed automatically.
 
 ## Build
 
-Python 3 is the only build dependency.
-
 ```bash
-python3 build.py --directory dist
-python3 build.py --package packages
-python3 build.py -c cobalt --package packages
+python3 build.py --package dist
 ```
 
-The directory build separates Helius and Luna. The packages group both modes by family, for example `monoyou-folders-cobalt.tar.gz`. Each of the nine archives contains two complete themes, ready for manual extraction into your icon directory. Manual extraction and managed installation are separate; do not extract over existing managed themes.
-
-GitHub Actions also builds the archives.
+Add `-c cobalt` to build a single color pair. Use `--directory dist` instead to generate unpacked themes.
 
 ## Credits & License
 
-Based on [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme). Colors from [MonoYou Colors](https://github.com/edwardzerov2/monoyou-colors).
-
-Original Papirus folder SVGs recolored in November 2026 and migrated to Helius and Luna in December 2026. Original author and license notices are retained in the source template and the generated themes.
-
-Licensed under [GNU GPL v3](LICENSE).
+Based on [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme). Original SVGs recolored in November 2026 and migrated to Helius and Luna in December 2026. Licensed under the [GNU GPL v3](LICENSE).
