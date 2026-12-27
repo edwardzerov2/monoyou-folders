@@ -1,93 +1,60 @@
 # MonoYou Folders
 
-Minimal folder icon themes based on Papirus, available in three tonal variants: **Cold**, **Neutral** and **Warm**.
+Monochromatic folder icons based on Papirus, part of the [MonoYou ecosystem](https://edwardzerov2.github.io/monoyou-colors/#apps).
 
-## Preview
+**Helius** and **Luna** each contain nine color families: Amber, Amethyst, Cobalt, Copper, Crimson, Lagoon, Pine, Rose and Slate.
 
-### Cold
-
-| Default | Home | Documents | Downloads | Pictures | Music | Videos |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| ![Default](icons/MonoYou-Folders-Cold/64x64/places/folder-grey.svg) | ![Home](icons/MonoYou-Folders-Cold/64x64/places/folder-grey-home.svg) | ![Documents](icons/MonoYou-Folders-Cold/64x64/places/folder-grey-documents.svg) | ![Downloads](icons/MonoYou-Folders-Cold/64x64/places/folder-grey-download.svg) | ![Pictures](icons/MonoYou-Folders-Cold/64x64/places/folder-grey-pictures.svg) | ![Music](icons/MonoYou-Folders-Cold/64x64/places/folder-grey-music.svg) | ![Videos](icons/MonoYou-Folders-Cold/64x64/places/folder-grey-videos.svg) |
-
-### Neutral
-
-| Default | Home | Documents | Downloads | Pictures | Music | Videos |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| ![Default](icons/MonoYou-Folders-Neutral/64x64/places/folder-grey.svg) | ![Home](icons/MonoYou-Folders-Neutral/64x64/places/folder-grey-home.svg) | ![Documents](icons/MonoYou-Folders-Neutral/64x64/places/folder-grey-documents.svg) | ![Downloads](icons/MonoYou-Folders-Neutral/64x64/places/folder-grey-download.svg) | ![Pictures](icons/MonoYou-Folders-Neutral/64x64/places/folder-grey-pictures.svg) | ![Music](icons/MonoYou-Folders-Neutral/64x64/places/folder-grey-music.svg) | ![Videos](icons/MonoYou-Folders-Neutral/64x64/places/folder-grey-videos.svg) |
-
-### Warm
-
-| Default | Home | Documents | Downloads | Pictures | Music | Videos |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| ![Default](icons/MonoYou-Folders-Warm/64x64/places/folder-grey.svg) | ![Home](icons/MonoYou-Folders-Warm/64x64/places/folder-grey-home.svg) | ![Documents](icons/MonoYou-Folders-Warm/64x64/places/folder-grey-documents.svg) | ![Downloads](icons/MonoYou-Folders-Warm/64x64/places/folder-grey-download.svg) | ![Pictures](icons/MonoYou-Folders-Warm/64x64/places/folder-grey-pictures.svg) | ![Music](icons/MonoYou-Folders-Warm/64x64/places/folder-grey-music.svg) | ![Videos](icons/MonoYou-Folders-Warm/64x64/places/folder-grey-videos.svg) |
+The original icon geometry is preserved at every size, including the simplified 16px silhouettes and HiDPI variants. The folder front uses `subtext`, the back and tab use `overlay2`, the paper and highlights use `text`, and the pictogram uses `overlay0`.
 
 ## Requirements
 
-Install [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) before proceeding. MonoYou Folders inherits the remaining icons from Papirus-Dark.
+Install [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme). Both MonoYou modes inherit remaining icons from Papirus-Dark, as before.
 
 ## Installation
 
-### Automatic
+### From source
 
-Run the interactive installer:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/edwardzerov2/monoyou-folders/main/install.sh | bash
-```
-
-### Manual
-
-Clone the repository:
-
-```sh
+```bash
 git clone https://github.com/edwardzerov2/monoyou-folders.git
 cd monoyou-folders
+bash setup.sh
 ```
 
-Install or update all themes:
+Install both modes of a single family, or just one:
 
-```sh
-bash setup.sh install
+```bash
+bash setup.sh -c cobalt
+bash setup.sh -t luna -c cobalt
 ```
 
-Uninstall all themes:
+Uninstall a theme managed by the installer:
 
-```sh
-bash setup.sh uninstall
+```bash
+bash setup.sh uninstall -t luna -c cobalt
 ```
 
-To manage specific themes, use:
+Themes install under `${XDG_DATA_HOME:-$HOME/.local/share}/icons`. Select your preferred icon theme in your desktop settings. The default installs all 18 themes.
 
-```sh
-bash setup.sh [action] [variant]
+The older Cold, Neutral and Warm themes remain in Git history; existing local installations are not removed automatically.
+
+## Build
+
+Python 3 is the only build dependency.
+
+```bash
+python3 build.py --directory dist
+python3 build.py --package packages
+python3 build.py -c cobalt --package packages
 ```
 
-| Argument | Available values | Default |
-|---|---|---|
-| `action` | `install`, `uninstall` | — |
-| `variant` | `Cold`, `Neutral`, `Warm`, `All` | `All` |
+The directory build separates Helius and Luna. The packages group both modes by family, for example `monoyou-folders-cobalt.tar.gz`. Each of the nine archives contains two complete themes, ready for manual extraction into your icon directory. Manual extraction and managed installation are separate; do not extract over existing managed themes.
 
-Themes are installed in `${XDG_DATA_HOME:-$HOME/.local/share}/icons`.
-
-Select your preferred icon theme in your desktop environment settings.
-
-## Uninstallation
-
-From a local checkout, run:
-
-```sh
-bash setup.sh uninstall
-```
-
-Append a variant name to remove only that theme.
+GitHub Actions also builds the archives.
 
 ## Credits & License
 
-Based on [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme).
+Based on [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme). Colors from [MonoYou Colors](https://github.com/edwardzerov2/monoyou-colors).
 
-Colors provided by [MonoYou Colors](https://github.com/edwardzerov2/monoyou-colors).
+Original Papirus folder SVGs recolored in November 2026 and migrated to Helius and Luna in December 2026. Original author and license notices are retained in the source template and the generated themes.
 
-**Modification notice (2026-11-14):** Original Papirus folder SVGs recolored using the Cold, Neutral and Warm palettes.
-
-Licensed under the [GNU GPL v3](LICENSE).
+Licensed under [GNU GPL v3](LICENSE).
