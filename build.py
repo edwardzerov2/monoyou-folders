@@ -18,15 +18,21 @@ MARKER = ".monoyou-folders"
 
 
 ROLE_MAP = {"#929292": "subtext", "#2C2C2C": "overlay2", "#C6C6C6": "text", "#1B1B1B": "overlay0"}
+HELIUS_ROLE_MAP = {"#929292": "step2", "#2C2C2C": "step6", "#C6C6C6": "overlay0", "#1B1B1B": "text"}
 HEX = re.compile(r"#[0-9a-fA-F]{6}\b")
 
 
-def recolor(svg, colors):
+def recolor(svg, colors, mode):
+    # Keep the layered folder's luminance order in both modes, rather than
+    # reversing the appearance. Single-color silhouettes remain dark and
+    # readable against the light view background.
+    keys = {match.group().upper() for match in HEX.finditer(svg)}
+    mapping = HELIUS_ROLE_MAP if mode == "helius" and keys != {"#929292"} else ROLE_MAP
     def replace(match):
         key = match.group().upper()
-        if key not in ROLE_MAP:
+        if key not in mapping:
             raise ValueError(f"Unknown original SVG color: {key}")
-        value = colors[ROLE_MAP[key]]
+        value = colors[mapping[key]]
         if not re.fullmatch(r"#[0-9a-fA-F]{6}",value):
             raise ValueError(f"Invalid palette color: {value}")
         return value
@@ -51,7 +57,7 @@ def build_variant(output, mode, color):
         elif source.is_dir():
             dest.mkdir()
         elif source.suffix==".svg":
-            dest.write_text(recolor(source.read_text(),colors))
+            dest.write_text(recolor(source.read_text(),colors,mode))
         elif source.name=="index.theme":
             index=source.read_text()
             index=re.sub(r"(?m)^Name=.*$",f"Name={theme.name}",index,count=1)

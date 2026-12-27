@@ -38,7 +38,11 @@ class FolderTests(unittest.TestCase):
                         self.assertTrue(dst.exists())
                     elif p.is_file() and p.suffix==".svg":
                         original=p.read_text()
-                        expected=re.sub(r"#[0-9a-fA-F]{6}\b",lambda m:palette[build.ROLE_MAP[m.group().upper()]],original)
+                        original_colors={x.upper() for x in re.findall(r"#[0-9a-fA-F]{6}\b", original)}
+                        mapping=({"#929292":"step2","#2C2C2C":"step6","#C6C6C6":"overlay0","#1B1B1B":"text"}
+                                 if mode=="helius" and original_colors!={"#929292"} else
+                                 {"#929292":"subtext","#2C2C2C":"overlay2","#C6C6C6":"text","#1B1B1B":"overlay0"})
+                        expected=re.sub(r"#[0-9a-fA-F]{6}\b",lambda m:palette[mapping[m.group().upper()]],original)
                         self.assertEqual(dst.read_text(),expected)
                         ET.fromstring(expected)
                     elif p.is_file() and p.name in ("AUTHORS","LICENSE"):
