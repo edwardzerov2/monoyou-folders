@@ -46,7 +46,7 @@ class FolderTests(unittest.TestCase):
                 index=configparser.ConfigParser()
                 index.read(theme/"index.theme")
                 self.assertEqual(index["Icon Theme"]["Name"],theme.name)
-                self.assertEqual(index["Icon Theme"]["Inherits"],"Papirus-Dark")
+                self.assertEqual(index["Icon Theme"]["Inherits"],"Papirus-Light" if mode=="helius" else "Papirus-Dark")
                 self.assertEqual(len(index["Icon Theme"]["Directories"].split(",")),8)
                 self.assertEqual(len(index["Icon Theme"]["ScaledDirectories"].split(",")),6)
 

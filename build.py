@@ -55,6 +55,8 @@ def build_variant(output, mode, color):
         elif source.name=="index.theme":
             index=source.read_text()
             index=re.sub(r"(?m)^Name=.*$",f"Name={theme.name}",index,count=1)
+            fallback="Papirus-Light" if mode=="helius" else "Papirus-Dark"
+            index=re.sub(r"(?m)^Inherits=.*$",f"Inherits={fallback}",index,count=1)
             dest.write_text(index)
         elif source.name in ("AUTHORS","LICENSE"):
             shutil.copyfile(source,dest)
